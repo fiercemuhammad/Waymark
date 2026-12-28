@@ -150,6 +150,7 @@ Apparently, changing a file and actually seeing that change are two separate act
 My first attempt at creating torn notebook edges looked less like ripped paper and more like a low-poly object from a PS1 game.
 
 I replaced that approach with layered SVG `feTurbulence` and `feDisplacementMap` filters, which gave the edges a much more organic appearance.
+Now you may be asking why did i have to go for this paper torn feel, well the project that inspired me to do this had a paper and a handmade feel as well so i went for that
 
 ### 4. Making the UI Feel Handmade
 
@@ -229,5 +230,7 @@ WAYMARK started as a way to make pathfinding algorithms easier to understand. So
 I'm happy with the result. It combines interactive algorithm visualization with a visual style that feels a little different from the usual developer dashboard.
 
 Turns out a pathfinding visualizer doesn't have to look like a pathfinding visualizer.
+
+If i had to build this again it would defenetly take me less time as i have learnt a lot during this:)
 
 **Built with JavaScript, questionable amounts of CSS, and a very specific commitment to notebook aesthetics.**
