@@ -122,9 +122,8 @@ Screenshots aren't included yet. I'll add them once I'm done making tiny CSS adj
 
 | Desktop | Mobile |
 |---|---|
-| `screenshots/desktop.png` | `screenshots/mobile.png` |
+|![WAYMARK Desktop Screenshot](screenshots/desktop.png)|![WAYMARK Mobile Screenshot](screenshots/mobile.png)|
 
-**Algorithm Comparison:** `screenshots/compare.png`
 
 ## Challenges I Ran Into
 
