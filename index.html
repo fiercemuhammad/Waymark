@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAYMARK: Interactive Pathfinding Visualizer</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg?v=6.3" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/visualizer.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/handmade.css?v=6.3" />
+  <link rel="stylesheet" href="./css/v6.css?v=6.3" />
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="rough-a" x="-4%" y="-15%" width="108%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="14" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 2.0" result="h"/><feComposite in="d" in2="h" operator="in"/></filter>
+      <filter id="rough-b" x="-4%" y="-15%" width="108%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="10" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.1 1.98" result="h"/><feComposite in="d" in2="h" operator="in"/></filter>
+      <filter id="rough-c" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="21" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="15" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.0 1.95" result="h"/><feComposite in="d" in2="h" operator="in"/></filter>
+      <filter id="rough-text" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.7" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 1.5" result="h"/><feComposite in="d" in2="h" operator="in"/></filter>
+      <filter id="rough-path" filterUnits="userSpaceOnUse" x="-2" y="-2" width="40" height="40"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.2"/></filter>
+          <filter id="paper-tear" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="4" seed="17" result="bigWave"/>
+        <feDisplacementMap in="SourceGraphic" in2="bigWave" scale="11" xChannelSelector="R" yChannelSelector="G" result="ripped"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.14 0.19" numOctaves="3" seed="42" result="fiber"/>
+        <feDisplacementMap in="ripped" in2="fiber" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <main class="wm-workbench">
+
+    <div class="wm-topbar">
+      <header class="wm-header-row">
+        <div class="wm-brand-lockup">
+          <svg class="waymark-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 68" role="img" aria-label="WAYMARK Pathfinding Visualizer">
+  <title>WAYMARK</title>
+
+  <ellipse cx="35.5" cy="59.5" rx="22" ry="3.2" fill="#201e1a" opacity="0.14"/>
+
+  <g transform="translate(2, 2) rotate(-2.2 33 32)">
+
+    <path d="M33.2,2.4 C49.4,2.1 62.6,14.8 62.9,31.6 C63.2,48.6 50.1,61.9 33.4,62.1 C16.3,62.3 3.3,49.4 3.1,32.2 C2.9,15.3 16.5,2.7 33.2,2.4 Z"
+          fill="#201e1a"/>
+
+    <path d="M33.1,8.8 C45.8,8.5 56.1,18.7 56.4,31.8 C56.7,45.1 46.5,55.5 33.3,55.7 C19.9,55.9 9.7,45.6 9.5,32.3 C9.3,19.1 19.7,9.1 33.1,8.8 Z"
+          fill="#e17747"/>
+
+    <path d="M33.5,5.6 C45.2,5.6 55.3,13.6 58.3,24.6"
+          fill="none" stroke="#fdfbf7" stroke-width="3.6" stroke-linecap="round" opacity="0.38"/>
+
+    <path d="M16.5,41.5 C20.5,48.2 28.2,52.2 36.8,51.6"
+          fill="none" stroke="#201e1a" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6 4 10 5" opacity="0.16"/>
+
+    <path d="M25.8,19.6 L46.6,32.1 L25.6,44.4 Z"
+          fill="#fdfbf7" stroke="#201e1a" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <path d="M68,36 Q71,34.5 74,36.2" fill="none" stroke="#2f6fb3" stroke-width="1.9" stroke-linecap="round" opacity="0.55"/>
+
+  <g fill="none" stroke="#201e1a" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M81,14.8 L89.2,44.6 L97.4,26.8 L105.6,44.2 L114.2,14.4" stroke-width="6.8"/>
+    <path d="M81.5,15.3 L89.6,43.8" stroke="#e17747" stroke-width="1.4" opacity="0.35"/>
+
+    <path d="M123.8,44.2 L136.4,14.2 L148.6,43.8 M128.8,33.4 L143.6,32.8" stroke-width="6.6"/>
+
+    <path d="M156.2,14.8 L168.4,29.8 L180.6,14.2 M168.4,29.8 L167.8,44.4" stroke-width="6.6"/>
+
+    <path d="M191.4,44.2 L191.8,14.6 L206.4,32.8 L220.6,14.2 L220.8,43.8" stroke-width="6.8"/>
+
+    <path d="M232.4,44.4 L244.8,14.4 L257.2,43.9 M237.2,33.6 L252.2,32.9" stroke-width="6.6"/>
+
+    <path d="M268.2,44.1 L268.4,14.6 L281.8,14.4 C290.6,14.5 291.2,29.8 281.4,29.9 L268.4,30.1 M279.6,30.0 L292.2,44.2" stroke-width="6.6"/>
+
+    <path d="M303.2,44.2 L303.4,14.3 M322.2,14.6 L304.8,29.8 L323.4,44.0" stroke-width="6.6"/>
+  </g>
+
+  <path d="M80,53.8 Q122,50.8 164,53.5 T248,52.8 Q286,51.2 322,54.1"
+        fill="none" stroke="#e17747" stroke-width="4.2" stroke-linecap="round" opacity="0.88"/>
+
+  <path d="M83,55.2 Q145,51.8 205,54.5 T318,52.6"
+        fill="none" stroke="#201e1a" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="18 7 12 6 24 8" opacity="0.34"/>
+
+  <circle cx="78.5" cy="54" r="3.1" fill="#4fbf5b" stroke="#201e1a" stroke-width="1.6"/>
+  <circle cx="323.5" cy="53.6" r="3.1" fill="#f0321e" stroke="#201e1a" stroke-width="1.6"/>
+
+  <circle cx="152.5" cy="11.2" r="0.9" fill="#201e1a" opacity="0.28"/>
+  <circle cx="297.2" cy="49.4" r="0.8" fill="#2f6fb3" opacity="0.35"/>
+</svg>
+        </div>
+        <div class="wm-algo-select-wrap">
+          <label class="wm-pick-label" for="algo-select">searching with</label>
+          <span class="wm-select-box">
+            <select id="algo-select" class="wm-algo-select"></select>
+            <img src="./assets/icons/chevron-down.svg" alt="" class="wm-select-chevron" aria-hidden="true" />
+          </span>
+        </div>
+      </header>
+
+      <div class="wm-stats-ledger" aria-live="polite" aria-atomic="false">
+        <span id="status-pill" class="wm-status-pill ink">Ready</span>
+        <div class="wm-stat-item">
+          <span class="wm-stat-label">Visited</span>
+          <span id="stat-visited" class="wm-stat-val">0</span>
+        </div>
+        <div class="wm-stat-item">
+          <span class="wm-stat-label">Path</span>
+          <span id="stat-path" class="wm-stat-val">-</span>
+        </div>
+        <div class="wm-stat-item">
+          <span class="wm-stat-label">Time</span>
+          <span id="stat-time" class="wm-stat-val">-</span>
+        </div>
+        <div class="wm-stat-item" hidden>
+          <span class="wm-stat-label">Algo</span>
+          <span id="stat-algo" class="wm-stat-val">A*</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="wm-stage" aria-label="Pathfinding grid and controls">
+
+      <div class="wm-grid-frame">
+        <span class="wm-tape" aria-hidden="true"></span>
+        <span class="wm-tape-bl" aria-hidden="true"></span>
+        <span class="wm-margin-doodle" aria-hidden="true">sketch walls &darr;</span>
+        <div id="step-badge" class="wm-step-badge" aria-live="off">step 0</div>
+        <div id="no-route-banner" class="wm-no-route-banner" role="status" hidden>
+          Walled in! Erase a wall to let it through.
+        </div>
+
+        <div class="wm-grid-stage">
+          <div id="grid-container" class="wm-grid-inner" role="grid" aria-label="Maze grid"></div>
+          <svg
+            id="path-overlay"
+            class="wm-path-svg"
+            viewBox="0 0 25 25"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <polyline id="path-polyline" points="" fill="none" stroke="#1f1e1a" stroke-width="0.16" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="wm-controls" role="group" aria-label="Playback controls">
+        <button id="btn-play" type="button" class="wm-btn wm-btn-terra wm-btn-play" aria-label="Play or pause visualization">play</button>
+        <button id="btn-step-back" type="button" class="wm-btn wm-btn-step" aria-label="Step back" title="Step back (left arrow)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.6 3.6 6.2 10l6.6 6.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="btn-step-forward" type="button" class="wm-btn wm-btn-step" aria-label="Step forward" title="Step forward (right arrow)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.4 3.6 13.8 10l-6.6 6.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="btn-reset-viz" type="button" class="wm-btn wm-btn-sm" title="Wipe the explored squares and route (R)">clear trail</button>
+        <div class="wm-speed-box">
+          <span class="wm-speed-end" aria-hidden="true">slow</span>
+          <label class="wm-sr-only" for="speed-range">Animation speed</label>
+          <input id="speed-range" type="range" min="1" max="100" value="50" class="wm-speed-range" />
+          <span class="wm-speed-end" aria-hidden="true">fast</span>
+        </div>
+      </div>
+
+      <div class="wm-maze-toolbar" role="group" aria-label="Maze controls">
+        <span class="wm-tool-lead">build a maze</span>
+        <button id="btn-random-maze" type="button" class="wm-btn wm-btn-sm" title="Scatter walls at random (M)">random</button>
+        <button id="btn-recursive-maze" type="button" class="wm-btn wm-btn-sm" title="Winding corridors, made with recursive backtracking">winding</button>
+        <button id="btn-empty-grid" type="button" class="wm-btn wm-btn-sm" title="Remove every wall (C)">clear walls</button>
+        <details class="wm-more wm-more-tools">
+          <summary>more</summary>
+          <div class="wm-more-body">
+            <div class="wm-speed-readout"><span class="wm-tool-lead">speed</span>
+            <span id="speed-label" class="wm-speed-label">1.0x</span>
+          <button id="btn-reset-speed" type="button" class="wm-btn wm-btn-round" aria-label="Reset speed to default" title="Reset speed to 1.0x"><img src="./assets/icons/reset-speed.svg" alt="" class="wm-icon-btn-img" aria-hidden="true" /></button></div>
+            <div id="grid-size-group" class="wm-size-group" role="group" aria-label="Grid size">
+              <span class="wm-tool-lead">grid</span>
+              <button type="button" class="wm-size-btn" data-size="17">17</button>
+              <button type="button" class="wm-size-btn active" data-size="25">25</button>
+              <button type="button" class="wm-size-btn" data-size="31">31</button>
+            </div>
+            <button id="btn-scores" type="button" class="wm-btn wm-btn-sm" aria-pressed="false">Scores: Off</button>
+            <button id="btn-reset-all" type="button" class="wm-btn wm-btn-sm">Reset all</button>
+            <p class="wm-keys">keys: space plays, arrows step, R clears the trail, M random maze, C clears walls</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <aside class="wm-notebook" aria-label="Algorithm guide and comparison">
+      <span class="wm-notebook-tape" aria-hidden="true"></span>
+      <div class="wm-tabs-row" role="tablist" aria-label="Notebook tabs">
+        <button id="tab-explain" type="button" role="tab" aria-selected="true" aria-controls="panel-explain" class="wm-tab active" data-tab="explain">
+          explain
+        </button>
+        <button id="tab-code" type="button" role="tab" aria-selected="false" aria-controls="panel-code" class="wm-tab" data-tab="code">
+          code
+        </button>
+        <button id="tab-compare" type="button" role="tab" aria-selected="false" aria-controls="panel-compare" class="wm-tab" data-tab="compare">
+          compare
+        </button>
+      </div>
+
+      <div class="wm-panel-body">
+
+        <div id="panel-explain" role="tabpanel" aria-labelledby="tab-explain" class="wm-tab-panel">
+          <div class="wm-panel-top">
+            <div class="wm-panel-title-row">
+              <h2 id="explain-title" class="wm-panel-title">A* Search</h2>
+              <span id="explain-badge" class="wm-opt-badge opt">&#10003; Shortest path</span>
+            </div>
+
+            <ol id="explain-points" class="wm-prose-list"></ol>
+
+            <div class="wm-legend-grid" aria-label="Grid legend">
+              <div class="wm-legend-item"><span class="wm-swatch wm-sw-start"></span> Start</div>
+              <div class="wm-legend-item"><span class="wm-swatch wm-sw-finish"></span> Finish</div>
+              <div class="wm-legend-item"><span class="wm-swatch wm-sw-frontier"></span> Frontier</div>
+              <div class="wm-legend-item"><span class="wm-swatch wm-sw-visited"></span> Visited</div>
+              <div class="wm-legend-item"><span class="wm-swatch wm-sw-path"></span> Path</div>
+            </div>
+
+            <details class="wm-more wm-more-explain">
+              <summary>the details</summary>
+              <div id="explain-facts" class="wm-specs-grid"></div>
+              <div class="wm-sketch-footer">
+            <img id="explain-sketch" src="./assets/illustrations/sketch-astar.svg" alt="" class="wm-sketch-img" />
+            <p id="explain-sketch-caption" class="wm-sketch-caption"></p>
+          </div>
+            </details>
+
+            <div id="cell-inspector" class="wm-inspector" aria-live="off">
+              Hover any square or press Play to see its position and score.
+            </div>
+          </div>
+
+        </div>
+
+        <div id="panel-code" role="tabpanel" aria-labelledby="tab-code" class="wm-tab-panel" hidden>
+          <div class="wm-panel-title-row">
+            <h2 id="code-title" class="wm-panel-title">A* Reference</h2>
+            <span class="wm-opt-badge opt">JavaScript (ES6)</span>
+          </div>
+          <pre class="wm-code-sheet"><code id="code-block"></code></pre>
+        </div>
+
+        <div id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" class="wm-tab-panel" hidden>
+          <div class="wm-panel-title-row">
+            <h2 class="wm-panel-title">Side by side</h2>
+            <button id="btn-compare-all" type="button" class="wm-btn wm-btn-terra wm-btn-sm">
+              Run all four here
+            </button>
+          </div>
+
+          <div id="compare-dirty" class="wm-dirty-banner" hidden>
+            You changed the maze. Run all 4 again for a fair match.
+          </div>
+
+          <div id="compare-content" class="wm-compare-content"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
