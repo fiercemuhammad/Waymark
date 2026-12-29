@@ -180,54 +180,45 @@ All fonts and assets are bundled locally, so the application works offline witho
 
 Want to try WAYMARK yourself? Follow these steps to run it locally.
 
-### Prerequisites
+Prerequisites
 
-- Python 3 installed on your system.
-- A modern web browser (Chrome, Firefox, Edge, etc.).
-- Git (optional, if you want to clone the repository).
+Python 3 installed on your system.
+
+A modern web browser (Chrome, Firefox, Edge, etc.).
+
+Git (optional, if you want to clone the repository).
 
 No Node.js, npm, or additional dependencies are required.
 
-### Installation
-Waymark will *NOT* work if you just click index.html, it needs a python server
-**1. Clone the repository**
+Installation
 
-```bash
-git clone 
-```
+1. Clone the repository
 
-Replace `YOUR_REPOSITORY_URL` with your actual GitHub repository URL.
+git clone https://github.com/fiercemuhammad/Waymark.git
 
-**2. Navigate to the project directory**
+2. Navigate to the project directory
 
-```bash
 cd Waymark
-```
 
-**3. Start the local Python server**
+3. Start the local Python server
 
-```bash
+WAYMARK needs to be served through a local server. Simply opening index.html directly in your browser will not work correctly.
+
 python -m http.server 8000
-```
 
 If you're using Windows and the command above doesn't work, try:
 
-```bash
 py -m http.server 8000
-```
 
-**4. Open WAYMARK in your browser**
+4. Open WAYMARK in your browser
 
 Visit:
 
-```text
 http://localhost:8000
-```
 
 That's it! WAYMARK should now be running locally.
 
-To stop the server, press `Ctrl + C` in your terminal.
-
+To stop the server, press Ctrl + C in your terminal.
 ## Project Structure
 
 ```text
