@@ -1,0 +1,39 @@
+@keyframes wmCellPop {
+  0% {
+    transform: scale(0.74);
+    border-radius: 34%;
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+    border-radius: 0;
+  }
+}
+
+.wm-cell.frontier {
+  animation: wmCellPop 0.16s ease-out;
+}
+
+.wm-cell.visited {
+  animation: wmCellPop 0.18s ease-out;
+}
+
+.wm-cell.path {
+  animation: wmCellPop 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-cell.frontier,
+  .wm-cell.visited,
+  .wm-cell.path {
+    animation: none;
+  }
+
+  .wm-btn,
+  .wm-bar-fill,
+  .wm-cell {
+    transition: none;
+  }
+}
