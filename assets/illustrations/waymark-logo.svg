@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 68" role="img" aria-label="WAYMARK Pathfinding Visualizer">
+  <title>WAYMARK</title>
+
+  <ellipse cx="35.5" cy="59.5" rx="22" ry="3.2" fill="#201e1a" opacity="0.14"/>
+
+  <g transform="translate(2, 2) rotate(-2.2 33 32)">
+
+    <path d="M33.2,2.4 C49.4,2.1 62.6,14.8 62.9,31.6 C63.2,48.6 50.1,61.9 33.4,62.1 C16.3,62.3 3.3,49.4 3.1,32.2 C2.9,15.3 16.5,2.7 33.2,2.4 Z"
+          fill="#201e1a"/>
+
+    <path d="M33.1,8.8 C45.8,8.5 56.1,18.7 56.4,31.8 C56.7,45.1 46.5,55.5 33.3,55.7 C19.9,55.9 9.7,45.6 9.5,32.3 C9.3,19.1 19.7,9.1 33.1,8.8 Z"
+          fill="#e17747"/>
+
+    <path d="M33.5,5.6 C45.2,5.6 55.3,13.6 58.3,24.6"
+          fill="none" stroke="#fdfbf7" stroke-width="3.6" stroke-linecap="round" opacity="0.38"/>
+
+    <path d="M16.5,41.5 C20.5,48.2 28.2,52.2 36.8,51.6"
+          fill="none" stroke="#201e1a" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6 4 10 5" opacity="0.16"/>
+
+    <path d="M25.8,19.6 L46.6,32.1 L25.6,44.4 Z"
+          fill="#fdfbf7" stroke="#201e1a" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <path d="M68,36 Q71,34.5 74,36.2" fill="none" stroke="#2f6fb3" stroke-width="1.9" stroke-linecap="round" opacity="0.55"/>
+
+  <g fill="none" stroke="#201e1a" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M81,14.8 L89.2,44.6 L97.4,26.8 L105.6,44.2 L114.2,14.4" stroke-width="6.8"/>
+    <path d="M81.5,15.3 L89.6,43.8" stroke="#e17747" stroke-width="1.4" opacity="0.35"/>
+
+    <path d="M123.8,44.2 L136.4,14.2 L148.6,43.8 M128.8,33.4 L143.6,32.8" stroke-width="6.6"/>
+
+    <path d="M156.2,14.8 L168.4,29.8 L180.6,14.2 M168.4,29.8 L167.8,44.4" stroke-width="6.6"/>
+
+    <path d="M191.4,44.2 L191.8,14.6 L206.4,32.8 L220.6,14.2 L220.8,43.8" stroke-width="6.8"/>
+
+    <path d="M232.4,44.4 L244.8,14.4 L257.2,43.9 M237.2,33.6 L252.2,32.9" stroke-width="6.6"/>
+
+    <path d="M268.2,44.1 L268.4,14.6 L281.8,14.4 C290.6,14.5 291.2,29.8 281.4,29.9 L268.4,30.1 M279.6,30.0 L292.2,44.2" stroke-width="6.6"/>
+
+    <path d="M303.2,44.2 L303.4,14.3 M322.2,14.6 L304.8,29.8 L323.4,44.0" stroke-width="6.6"/>
+  </g>
+
+  <path d="M80,53.8 Q122,50.8 164,53.5 T248,52.8 Q286,51.2 322,54.1"
+        fill="none" stroke="#e17747" stroke-width="4.2" stroke-linecap="round" opacity="0.88"/>
+
+  <path d="M83,55.2 Q145,51.8 205,54.5 T318,52.6"
+        fill="none" stroke="#201e1a" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="18 7 12 6 24 8" opacity="0.34"/>
+
+  <circle cx="78.5" cy="54" r="3.1" fill="#4fbf5b" stroke="#201e1a" stroke-width="1.6"/>
+  <circle cx="323.5" cy="53.6" r="3.1" fill="#f0321e" stroke="#201e1a" stroke-width="1.6"/>
+
+  <circle cx="152.5" cy="11.2" r="0.9" fill="#201e1a" opacity="0.28"/>
+  <circle cx="297.2" cy="49.4" r="0.8" fill="#2f6fb3" opacity="0.35"/>
+</svg>
